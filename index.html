@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>아파트 급매·가격하락 감시 리포트 · 2026-12-31 17:26</title>
+<style>
+:root{
+  --paper:#f1f4f2; --surface:#ffffff; --surface-2:#f7f9f8;
+  --line:#d8e0dc; --line-soft:#e6ece9;
+  --ink:#101e1a; --ink-2:#33413d; --muted:#52605b;
+  --brand:#0d5c53; --brand-ink:#0a4a43; --brand-soft:#e0efec; --brand-line:#b7d6d0;
+  --accent:#a62418; --accent-ink:#8f1d12; --accent-soft:#fbece9; --accent-line:#ecc0b8;
+  --drop:#0a6844; --drop-soft:#e3f2eb; --drop-line:#b6dac8;
+  --warn:#8a4a06; --warn-soft:#faf0d8;
+  --neutral-soft:#edf1ef; --neutral-line:#d2dcd8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(16,30,26,.05),0 1px 1px rgba(16,30,26,.03);
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:14.5px;line-height:1.55;
+  word-break:keep-all;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+::selection{background:#bfe3db;color:#0a2a24}
+:where(a,button,input,select,summary):focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 20px 56px}
+
+/* 머리글 */
+.masthead{background:#12312b;color:#fff;border-radius:16px;padding:20px 22px 18px;margin-bottom:14px}
+.mast-main{display:flex;align-items:center;gap:12px}
+.brandmark{flex:0 0 auto;width:40px;height:40px;border-radius:10px;background:#1d3f38;display:grid;place-items:center;color:#8fd3c7}
+.brandmark svg{width:22px;height:22px;display:block}
+.masthead h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.masthead .sub{margin:3px 0 0;font-size:13px;color:#c9dad5;line-height:1.5}
+.specs{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0}
+.specs li{font-size:12.5px;line-height:1.4;color:#dce9e5;background:#1a3a33;border:1px solid #2e534b;border-radius:7px;padding:4px 9px}
+
+/* 요약 스트립 */
+.statstrip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);margin:0 0 16px;overflow:hidden}
+.stat{padding:12px 16px;border-left:1px solid var(--line-soft);min-width:0}
+.stat:first-child{border-left:0}
+.stat-k{font-size:12px;font-weight:600;color:var(--muted);line-height:1.35;white-space:nowrap}
+.stat-v{margin-top:1px;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat.is-priority .stat-v{color:var(--brand)}
+.stat.is-acute .stat-v{color:var(--accent)}
+.stat.is-drop .stat-v{color:var(--drop)}
+
+/* 알림 */
+.notice{background:var(--warn-soft);border:1px solid #e5cb92;color:#63370a;border-radius:12px;padding:10px 14px;font-size:13px;margin:0 0 14px;line-height:1.55}
+.notice b{margin-right:6px}
+.notice ul{margin:4px 0 0;padding-left:18px}
+
+/* 섹션 제목 */
+.sec-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:20px 0 8px}
+.sec-title h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.sec-title .count{font-size:12.5px;font-weight:500;color:var(--muted)}
+.sec-title .shown{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--muted)}
+
+/* 감시 단지 요약 */
+.complex-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;
+  background:var(--line-soft);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.complex-list li{background:var(--surface);padding:9px 14px;min-width:0;display:flex;flex-direction:column;gap:1px}
+.cp-name{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.4;overflow-wrap:anywhere}
+.cp-meta{font-size:12px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.complex-list li.is-error .cp-meta{color:var(--accent-ink)}
+.sep{margin:0 5px;color:#8a9792}
+
+/* 고정 필터·검색·정렬 바 */
+.toolbar{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:8px 12px;padding:10px 0;margin:0 0 14px;background:var(--paper);border-bottom:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.tab{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface);color:var(--ink-2);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;
+  transition:background-color .15s,border-color .15s,color .15s}
+.tab:hover{border-color:#afc0ba;background:var(--surface-2)}
+.tab .n{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.tab.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.tab.active .n{color:#e6f3f0}
+.tab[data-filter="acute"].active{background:var(--accent);border-color:var(--accent)}
+.tab[data-filter="acute"].active .n{color:#fbe4e0}
+.tools{display:flex;flex:1 1 320px;justify-content:flex-end;align-items:center;gap:8px;min-width:0}
+.search{position:relative;display:flex;align-items:center;flex:1 1 180px;max-width:260px;min-width:130px}
+.search svg{position:absolute;left:10px;width:16px;height:16px;color:var(--muted);pointer-events:none}
+.search input{width:100%;min-height:40px;padding:0 10px 0 32px;border:1px solid var(--line);border-radius:10px;
+  background:var(--surface);font-size:13.5px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--muted);opacity:1}
+.sort{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.sort select{min-height:40px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  color:var(--ink);font-size:13px;font-weight:600;cursor:pointer}
+
+/* 카드 그리드 */
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;
+  display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#bfccc7;box-shadow:0 2px 6px rgba(16,30,26,.07),0 1px 2px rgba(16,30,26,.04)}
+.card[hidden]{display:none}
+.card.is-acute{border-color:var(--accent-line)}
+.card.is-acute:hover{border-color:#dfa79d}
+.flags{display:flex;flex-wrap:wrap;gap:5px}
+.flag{display:inline-flex;align-items:center;font-size:12px;font-weight:700;line-height:1;padding:5px 8px;border-radius:6px;
+  border:1px solid transparent;white-space:nowrap}
+.flag-priority{background:var(--brand);color:#fff}
+.flag-acute{background:var(--accent);color:#fff}
+.flag-immediate{background:var(--neutral-soft);color:var(--ink-2);border-color:var(--neutral-line)}
+.flag-unknown{background:transparent;color:var(--muted);border-color:var(--line);border-style:dashed}
+.flag-drop{background:var(--drop-soft);color:var(--drop);border-color:var(--drop-line)}
+.flag-new{background:var(--warn-soft);color:var(--warn);border-color:#e5cb92}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.lead{min-width:0}
+.cname{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.015em;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+.spec{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.price-wrap{flex:0 0 auto;text-align:right}
+.price{font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.2;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.price-won{margin-top:2px;font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.metrics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-top:1px solid var(--line-soft);
+  border-bottom:1px solid var(--line-soft);padding:10px 0}
+.metric{min-width:0;display:flex;flex-direction:column;gap:2px}
+.metric + .metric{border-left:1px solid var(--line-soft);padding-left:12px;margin-left:12px}
+.m-k{font-size:12px;font-weight:600;color:var(--muted);line-height:1.35}
+.m-v{font-size:14px;font-weight:700;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
+.m-s{font-size:12px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.metric-week.is-down .m-v{color:var(--drop)}
+.metric-week.is-up .m-v{color:var(--warn)}
+.metric-week.is-flat .m-v{color:var(--ink)}
+.metric-week.is-na .m-v{color:var(--ink-2);font-weight:600}
+.metric-molit.is-acute .m-v{color:var(--accent)}
+.metric-molit.is-better .m-v{color:var(--drop)}
+.metric-molit.is-worse .m-v{color:var(--warn)}
+.metric-molit.is-na .m-v{color:var(--ink-2)}
+.feature{margin:0;font-size:13px;color:var(--ink-2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.fk{display:inline-block;margin-right:6px;font-size:12px;font-weight:700;color:var(--brand-ink);background:var(--brand-soft);
+  border-radius:4px;padding:1px 5px;line-height:1.3}
+.feature.is-empty{color:var(--muted)}
+.more{border-top:1px solid var(--line-soft);padding-top:6px;margin-top:-2px}
+.more summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--brand);list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:32px}
+.more summary::-webkit-details-marker{display:none}
+.more summary .chev{display:block}
+.more .chev{width:14px;height:14px;color:var(--muted);transition:transform .15s}
+.more[open] .chev{transform:rotate(180deg)}
+.more-list{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.more-list li{font-size:12px;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.foot-meta{font-size:12px;color:var(--muted);line-height:1.5;min-width:0}
+.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:0 12px;
+  border-radius:8px;background:var(--brand-soft);color:var(--brand-ink);font-size:13px;font-weight:700;white-space:nowrap;
+  transition:background-color .15s,color .15s}
+.go:hover{background:var(--brand);color:#fff}
+.go svg{width:14px;height:14px;display:block}
+.no-link{flex:0 0 auto;font-size:12.5px;color:var(--muted)}
+.empty{background:var(--surface);border:1px dashed #b9c6c0;border-radius:var(--radius);padding:28px 16px;text-align:center;
+  color:var(--muted);font-size:13.5px;line-height:1.6}
+.empty b{color:var(--ink)}
+.empty p{margin:0}
+.reset{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-top:10px;padding:0 14px;
+  border:1px solid var(--brand);border-radius:999px;background:var(--surface);color:var(--brand-ink);font-size:13px;font-weight:700;cursor:pointer}
+.reset:hover{background:var(--brand-soft)}
+footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.7}
+
+@media (min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1160px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){
+  .statstrip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat:nth-child(3n+1){border-left:0}
+  .stat:nth-child(n+4){border-top:1px solid var(--line-soft)}
+}
+@media (max-width:759px){
+  .wrap{padding:12px 10px 40px}
+  .masthead{padding:16px 14px 14px;border-radius:14px}
+  .masthead h1{font-size:18px}
+  .masthead .sub{font-size:12.5px}
+  .brandmark{width:34px;height:34px}
+  .brandmark svg{width:19px;height:19px}
+  .specs li{font-size:12px}
+  .stat{padding:10px 12px}
+  .stat-k{white-space:normal}
+  .stat-v{font-size:20px}
+  .tab,.search input,.sort select,.go,.more summary,.reset{min-height:44px}
+  .tab{padding:0 10px}
+  .filters{gap:6px}
+  .tools{flex:1 1 100%;flex-wrap:wrap;gap:6px}
+  .search{flex:1 1 100%;max-width:none}
+  .sort{flex:1 1 auto;min-width:0}
+  .sort select{min-width:0;max-width:100%;text-overflow:ellipsis}
+  .card{padding:14px}
+  .price{font-size:21px}
+  .go{padding:0 14px}
+}
+@media (max-width:480px){
+  .tab-sub{display:none}
+  .sort > span{display:none}
+}
+@media print{
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  .toolbar,.reset,.go{display:none!important}
+  .masthead{background:#fff;color:#000;border:1px solid #aab4b0}
+  .masthead .sub,.specs li{color:#222;background:#fff;border-color:#c5cdca}
+  .brandmark{display:none}
+  .statstrip,.complex-list,.card{box-shadow:none}
+  .card{break-inside:avoid}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  a{color:inherit}
+  .more summary .chev{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <div class="mast-main">
+    <div class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9.5L12 4l7 5.5V21"/><path d="M9.5 21v-5.5h5V21"/></svg></div>
+    <div>
+      <h1>아파트 급매·가격하락 감시 리포트</h1>
+      <p class="sub">생성 시각 2026-12-31 17:26 (KST) · 네이버 부동산 매물 + 국토교통부 아파트 매매 실거래가</p>
+    </div>
+  </div>
+  <ul class="specs" aria-label="감시 설정"><li>매매 5억 원 ~ 6억 9,999만 원</li><li>급매 기준: 실거래 대비 -5.0% 이하</li><li>가격 하락 비교: 7.0일 전 스냅샷</li><li>실거래 조회: 최근 6개월</li><li>데모 모드 (샘플 데이터)</li></ul>
+</header>
+<section class="statstrip" aria-label="요약">
+<div class="stat"><div class="stat-k">수집 매물</div><div class="stat-v">11</div></div><div class="stat is-priority"><div class="stat-k">우선(2027.11)</div><div class="stat-v">6</div></div><div class="stat"><div class="stat-k">즉시입주</div><div class="stat-v">3</div></div><div class="stat is-acute"><div class="stat-k">급매</div><div class="stat-v">4</div></div><div class="stat is-drop"><div class="stat-k">지난주 대비 하락</div><div class="stat-v">4</div></div><div class="stat"><div class="stat-k">감시 단지</div><div class="stat-v">5</div></div>
+</section>
+
+<section aria-labelledby="complexes-title"><div class="sec-title"><h2 id="complexes-title">감시 단지</h2><span class="count">5곳</span></div><ul class="complex-list"><li><span class="cp-name">관악역 이안아파트</span><span class="cp-meta"><span>석수동</span><span class="sep" aria-hidden="true">·</span><span>단지번호 demo-1001</span><span class="sep" aria-hidden="true">·</span><span>수집 6건</span><span class="sep" aria-hidden="true">·</span><span>매칭 4건</span></span></li><li><span class="cp-name">현대아파트</span><span class="cp-meta"><span>석수동</span><span class="sep" aria-hidden="true">·</span><span>단지번호 demo-1002</span><span class="sep" aria-hidden="true">·</span><span>수집 2건</span><span class="sep" aria-hidden="true">·</span><span>매칭 2건</span></span></li><li><span class="cp-name">벽산1단지</span><span class="cp-meta"><span>시흥동</span><span class="sep" aria-hidden="true">·</span><span>단지번호 demo-2001</span><span class="sep" aria-hidden="true">·</span><span>수집 2건</span><span class="sep" aria-hidden="true">·</span><span>매칭 2건</span></span></li><li><span class="cp-name">벽산2단지</span><span class="cp-meta"><span>시흥동</span><span class="sep" aria-hidden="true">·</span><span>단지번호 demo-2002</span><span class="sep" aria-hidden="true">·</span><span>수집 2건</span><span class="sep" aria-hidden="true">·</span><span>매칭 2건</span></span></li><li><span class="cp-name">벽산3단지</span><span class="cp-meta"><span>시흥동</span><span class="sep" aria-hidden="true">·</span><span>단지번호 demo-2003</span><span class="sep" aria-hidden="true">·</span><span>수집 1건</span><span class="sep" aria-hidden="true">·</span><span>매칭 1건</span></span></li></ul></section>
+<div class="sec-title"><h2>매물 목록</h2>
+<span class="count">11건 · 가격 범위 5억 원 ~ 6억 9,999만 원</span>
+<span class="shown" id="shown-count" aria-live="polite">11건 표시</span></div>
+<section class="toolbar" aria-label="매물 필터·검색·정렬"><div class="filters" role="group" aria-label="매물 필터"><button type="button" class="tab" data-filter="all" aria-pressed="false" aria-label="전체 11건">전체<span class="n">11</span></button><button type="button" class="tab" data-filter="priority" aria-pressed="false" aria-label="우선(2027.11) 6건">우선<span class="tab-sub">(2027.11)</span><span class="n">6</span></button><button type="button" class="tab" data-filter="immediate" aria-pressed="false" aria-label="즉시입주 3건">즉시입주<span class="n">3</span></button><button type="button" class="tab" data-filter="acute" aria-pressed="false" aria-label="급매 4건">급매<span class="n">4</span></button><button type="button" class="tab" data-filter="drop" aria-pressed="false" aria-label="하락 4건">하락<span class="n">4</span></button></div><div class="tools"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" name="q" placeholder="단지 · 동 · 특징 검색" aria-label="단지, 동, 특징 검색" autocomplete="off" spellcheck="false"></label><label class="sort"><span>정렬</span><select id="sort" aria-label="정렬 기준"><option value="default">추천순 (우선·급매)</option><option value="acute">급매 할인율순</option><option value="drop">하락폭 큰순</option><option value="price">낮은 가격순</option><option value="recent">최신 확인순</option></select></label><label class="sort pyeong"><span>평수</span><select id="pyeong" aria-label="평수 필터"><option value="all">평수 전체 · 11건</option><option value="20">20평대 (전용 59㎡대) · 2건</option><option value="30">30평대 (전용 84㎡대) · 9건</option></select></label></div></section>
+<div class="grid" id="cards"><article class="card is-acute" data-tags="all priority acute drop" data-article="2621000031" data-idx="0" data-search="벽산2단지 벽산아파트(시흥동 1~5단지) 시흥동 매매 84㎡ 15층 15/22층 남서향 27년 하반기 만기 우선(2027.11) 급매 하락 2621000031" data-pyeong="30" data-acute="6.09" data-drop="2500" data-price="54000" data-confirm="2026-12-30"><div class="flags"><span class="flag flag-priority">우선 2027.11</span><span class="flag flag-acute">급매</span><span class="flag flag-drop">지난주 대비 하락</span></div><div class="card-top"><div class="lead"><h3 class="cname">벽산2단지</h3><p class="spec"><span>전용 84.99㎡</span><span class="sep" aria-hidden="true">·</span><span>15/22층</span><span class="sep" aria-hidden="true">·</span><span>남서향</span></p></div><div class="price-wrap"><div class="price">5억 4,000만 원</div><div class="price-won">540,000,000원</div></div></div><div class="metrics"><div class="metric metric-week is-down"><div class="m-k">지난주 대비 (7일)</div><div class="m-v">하락 2,500만 원 (-4.42%)</div><div class="m-s">기준 2026-12-24 스냅샷</div></div><div class="metric metric-molit is-acute"><div class="m-k">최근 실거래 대비</div><div class="m-v">실거래보다 3,500만 원 저렴 (6.09% 할인)</div><div class="m-s">최근 실거래 5억 7,500만 원</div></div></div><p class="feature" title="27년 하반기 만기"><span class="fk">특징</span>27년 하반기 만기</p><details class="more"><summary>상세 근거<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="more-list"><li>면적: 전용 84.99㎡ · 공급 109.80㎡</li><li>7일 기준 스냅샷 2026-12-24 17:26 (7.0일 전) · 이전 최근가 대비: 하락 2,500만 원 (-4.42%)</li><li>실거래 상세: 거래일 2026-11-20 · 84.99㎡ · 11층 · 동일 면적 ±3㎡ 2건 · 평균 5억 7,150만 원</li></ul></details><div class="card-foot"><span class="foot-meta"><span>중개사 4곳</span><span class="sep" aria-hidden="true">·</span><span>확인일 2026-12-30</span><span class="sep" aria-hidden="true">·</span><span>시흥동</span></span><a class="go" href="https://fin.land.naver.com/articles/2621000031" target="_blank" rel="noopener noreferrer" aria-label="네이버 부동산에서 매물 2621000031 보기 (새 창)">매물 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a></div></article><article class="card is-acute" data-tags="all priority acute drop" data-article="2621000021" data-idx="1" data-search="벽산1단지 벽산아파트(시흥동 1~5단지) 시흥동 매매 84㎡ 8층 8/20층 남향 2027년 11월 만기 세입자, 전세 승계 우선(2027.11) 급매 하락 2621000021" data-pyeong="30" data-acute="5.98" data-drop="3000" data-price="55000" data-confirm="2026-12-30"><div class="flags"><span class="flag flag-priority">우선 2027.11</span><span class="flag flag-acute">급매</span><span class="flag flag-drop">지난주 대비 하락</span></div><div class="card-top"><div class="lead"><h3 class="cname">벽산1단지</h3><p class="spec"><span>전용 84.99㎡</span><span class="sep" aria-hidden="true">·</span><span>8/20층</span><span class="sep" aria-hidden="true">·</span><span>남향</span></p></div><div class="price-wrap"><div class="price">5억 5,000만 원</div><div class="price-won">550,000,000원</div></div></div><div class="metrics"><div class="metric metric-week is-down"><div class="m-k">지난주 대비 (7일)</div><div class="m-v">하락 3,000만 원 (-5.17%)</div><div class="m-s">기준 2026-12-24 스냅샷</div></div><div class="metric metric-molit is-acute"><div class="m-k">최근 실거래 대비</div><div class="m-v">실거래보다 3,500만 원 저렴 (5.98% 할인)</div><div class="m-s">최근 실거래 5억 8,500만 원</div></div></div><p class="feature" title="2027년 11월 만기 세입자, 전세 승계"><span class="fk">특징</span>2027년 11월 만기 세입자, 전세 승계</p><details class="more"><summary>상세 근거<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="more-list"><li>면적: 전용 84.99㎡ · 공급 109.80㎡</li><li>7일 기준 스냅샷 2026-12-24 17:26 (7.0일 전) · 이전 최근가 대비: 하락 3,000만 원 (-5.17%)</li><li>실거래 상세: 거래일 2026-11-23 · 84.99㎡ · 10층 · 동일 면적 ±3㎡ 2건 · 평균 5억 8,200만 원</li></ul></details><div class="card-foot"><span class="foot-meta"><span>중개사 5곳</span><span class="sep" aria-hidden="true">·</span><span>확인일 2026-12-30</span><span class="sep" aria-hidden="true">·</span><span>시흥동</span></span><a class="go" href="https://fin.land.naver.com/articles/2621000021" target="_blank" rel="noopener noreferrer" aria-label="네이버 부동산에서 매물 2621000021 보기 (새 창)">매물 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a></div></article><article class="card is-acute" data-tags="all priority acute drop" data-article="2621000001" data-idx="2" data-search="관악역 이안아파트 관악역 이안아파트 석수동 매매 84㎡ 12층 12/25층 남향 2027년 11월 세안고, 입주 협의 가능 우선(2027.11) 급매 하락 2621000001" data-pyeong="30" data-acute="5.52" data-drop="2500" data-price="56500" data-confirm="2026-12-29"><div class="flags"><span class="flag flag-priority">우선 2027.11</span><span class="flag flag-acute">급매</span><span class="flag flag-drop">지난주 대비 하락</span></div><div class="card-top"><div class="lead"><h3 class="cname">관악역 이안아파트</h3><p class="spec"><span>전용 84.94㎡</span><span class="sep" aria-hidden="true">·</span><span>12/25층</span><span class="sep" aria-hidden="true">·</span><span>남향</span></p></div><div class="price-wrap"><div class="price">5억 6,500만 원</div><div class="price-won">565,000,000원</div></div></div><div class="metrics"><div class="metric metric-week is-down"><div class="m-k">지난주 대비 (7일)</div><div class="m-v">하락 2,500만 원 (-4.24%)</div><div class="m-s">기준 2026-12-24 스냅샷</div></div><div class="metric metric-molit is-acute"><div class="m-k">최근 실거래 대비</div><div class="m-v">실거래보다 3,300만 원 저렴 (5.52% 할인)</div><div class="m-s">최근 실거래 5억 9,800만 원</div></div></div><p class="feature" title="2027년 11월 세안고, 입주 협의 가능"><span class="fk">특징</span>2027년 11월 세안고, 입주 협의 가능</p><details class="more"><summary>상세 근거<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="more-list"><li>면적: 전용 84.94㎡ · 공급 109.52㎡</li><li>7일 기준 스냅샷 2026-12-24 17:26 (7.0일 전) · 이전 최근가 대비: 하락 2,500만 원 (-4.24%)</li><li>실거래 상세: 거래일 2026-11-21 · 84.99㎡ · 12층 · 동일 면적 ±3㎡ 3건 · 평균 5억 9,400만 원</li></ul></details><div class="card-foot"><span class="foot-meta"><span>중개사 3곳</span><span class="sep" aria-hidden="true">·</span><span>확인일 2026-12-29</span><span class="sep" aria-hidden="true">·</span><span>석수동</span></span><a class="go" href="https://fin.land.naver.com/articles/2621000001" target="_blank" rel="noopener noreferrer" aria-label="네이버 부동산에서 매물 2621000001 보기 (새 창)">매물 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a></div></article><article class="card" data-tags="all priority" data-article="2621000002" data-idx="3" data-search="관악역 이안아파트 관악역 이안아파트 석수동 매매 84㎡ 7층 7/25층 남동향 27년 하반기 만기, 전세 승계 우선(2027.11) 신규 2621000002" data-pyeong="30" data-acute="" data-drop="" data-price="58000" data-confirm="2026-12-28"><div class="flags"><span class="flag flag-priority">우선 2027.11</span><span class="flag flag-new">신규</span></div><div class="card-top"><div class="lead"><h3 class="cname">관악역 이안아파트</h3><p class="spec"><span>전용 84.94㎡</span><span class="sep" aria-hidden="true">·</span><span>7/25층</span><span class="sep" aria-hidden="true">·</span><span>남동향</span></p></div><div class="price-wrap"><div class="price">5억 8,000만 원</div><div class="price-won">580,000,000원</div></div></div><div class="metrics"><div class="metric metric-week is-na"><div class="m-k">지난주 대비 (7일)</div><div class="m-v">확인 불가 (신규)</div><div class="m-s">비교할 7일 전 스냅샷 없음</div></div><div class="metric metric-molit is-better"><div class="m-k">최근 실거래 대비</div><div class="m-v">실거래보다 1,800만 원 저렴 (3.01% 할인)</div><div class="m-s">최근 실거래 5억 9,800만 원</div></div></div><p class="feature" title="27년 하반기 만기, 전세 승계"><span class="fk">특징</span>27년 하반기 만기, 전세 승계</p><details class="more"><summary>상세 근거<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="more-list"><li>면적: 전용 84.94㎡ · 공급 109.52㎡</li><li>이전 최근가 대비: 확인 불가 (신규)</li><li>실거래 상세: 거래일 2026-11-21 · 84.99㎡ · 12층 · 동일 면적 ±3㎡ 3건 · 평균 5억 9,400만 원</li></ul></details><div class="card-foot"><span class="foot-meta"><span>중개사 2곳</span><span class="sep" aria-hidden="true">·</span><span>확인일 2026-12-28</span><span class="sep" aria-hidden="true">·</span><span>석수동</span></span><a class="go" href="https://fin.land.naver.com/articles/2621000002" target="_blank" rel="noopener noreferrer" aria-label="네이버 부동산에서 매물 2621000002 보기 (새 창)">매물 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a></div></article><article class="card" data-tags="all priority" data-article="2621000041" data-idx="4" data-search="벽산3단지 벽산아파트(시흥동 1~5단지) 시흥동 매매 84㎡ 11층 11/18층 남향 입주 협의 가능 (2027년 11월) 우선(2027.11) 2621000041" data-pyeong="30" data-acute="" data-drop="" data-price="59500" data-confirm="2026-12-30"><div class="flags"><span class="flag flag-priority">우선 2027.11</span></div><div class="card-top"><div class="lead"><h3 class="cname">벽산3단지</h3><p class="spec"><span>전용 84.99㎡</span><span class="sep" aria-hidden="true">·</span><span>11/18층</span><span class="sep" aria-hidden="true">·</span><span>남향</span></p></div><div class="price-wrap"><div class="price">5억 9,500만 원</div><div class="price-won">595,000,000원</div></div></div><div class="metrics"><div class="metric metric-week is-na"><div class="m-k">지난주 대비 (7일)</div><div class="m-v">확인 불가 (기준일 없음)</div><div class="m-s">비교할 7일 전 스냅샷 없음</div></div><div class="metric metric-molit is-better"><div class="m-k">최근 실거래 대비</div><div class="m-v">실거래보다 500만 원 저렴 (0.83% 할인)</div><div class="m-s">최근 실거래 6억 원</div></div></div><p class="feature" title="입주 협의 가능 (2027년 11월)"><span class="fk">특징</span>입주 협의 가능 (2027년 11월)</p><details class="more"><summary>상세 근거<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="more-list"><li>면적: 전용 84.99㎡ · 공급 109.80㎡</li><li>이전 최근가 대비: 하락 1,500만 원 (-2.46%)</li><li>실거래 상세: 거래일 2026-11-16 · 84.99㎡ · 14층 · 동일 면적 ±3㎡ 1건 · 평균 6억 원</li></ul></details><div class="card-foot"><span class="foot-meta"><span>중개사 1곳</span><span class="sep" aria-hidden="true">·</span><span>확인일 2026-12-30</span><span class="sep" aria-hidden="true">·</span><span>시흥동</span></span><a class="go" href="https://fin.land.naver.com/articles/2621000041" target="_blank" rel="noopener noreferrer" aria-label="네이버 부동산에서 매물 2621000041 보기 (새 창)">매물 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a></div></article><article class="card" data-tags="all priority drop" data-article="2621000004" data-idx="5" data-search="관악역 이안아파트 관악역 이안아파트 석수동 매매 101㎡ 15층 15/25층 남향 입주 협의 가능, 2027년 3월 만기 우선(2027.11) 하락 2621000004" data-pyeong="30" data-acute="" data-drop="1500" data-price="69000" data-confirm="2026-12-26"><div class="flags"><span class="flag flag-priority">우선 2027.11</span><span class="flag flag-drop">지난주 대비 하락</span></div><div class="card-top"><div class="lead"><h3 class="cname">관악역 이안아파트</h3><p class="spec"><span>전용 101.20㎡</span><span class="sep" aria-hidden="true">·</span><span>15/25층</span><span class="sep" aria-hidden="true">·</span><span>남향</span></p></div><div class="price-wrap"><div class="price">6억 9,000만 원</div><div class="price-won">690,000,000원</div></div></div><div class="metrics"><div class="metric metric-week is-down"><div class="m-k">지난주 대비 (7일)</div><div class="m-v">하락 1,500만 원 (-2.13%)</div><div class="m-s">기준 2026-12-23 스냅샷</div></div><div class="metric metric-molit is-worse"><div class="m-k">최근 실거래 대비</div><div class="m-v">실거래보다 7,000만 원 비쌈 (+11.29%)</div><div class="m-s">최근 실거래 6억 2,000만 원</div></div></div><p class="feature" title="입주 협의 가능, 2027년 3월 만기"><span class="fk">특징</span>입주 협의 가능, 2027년 3월 만기</p><details class="more"><summary>상세 근거<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="more-list"><li>면적: 전용 101.20㎡ · 공급 130.10㎡</li><li>7일 기준 스냅샷 2026-12-23 17:26 (8.0일 전) · 이전 최근가 대비: 하락 1,500만 원 (-2.13%)</li><li>실거래 상세: 거래일 2026-11-10 · 101.20㎡ · 15층 · 동일 면적 ±3㎡ 2건 · 평균 6억 1,500만 원</li></ul></details><div class="card-foot"><span class="foot-meta"><span>중개사 1곳</span><span class="sep" aria-hidden="true">·</span><span>확인일 2026-12-26</span><span class="sep" aria-hidden="true">·</span><span>석수동</span></span><a class="go" href="https://fin.land.naver.com/articles/2621000004" target="_blank" rel="noopener noreferrer" aria-label="네이버 부동산에서 매물 2621000004 보기 (새 창)">매물 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a></div></article><article class="card" data-tags="all immediate" data-article="2621000011" data-idx="6" data-search="현대아파트 현대아파트(석수동) 석수동 매매 79㎡ 5층 5/15층 남향 공실 바로입주 즉시입주 2621000011" data-pyeong="30" data-acute="" data-drop="" data-price="52000" data-confirm="2026-12-30"><div class="flags"><span class="flag flag-immediate">즉시입주</span></div><div class="card-top"><div class="lead"><h3 class="cname">현대아파트</h3><p class="spec"><span>전용 79.50㎡</span><span class="sep" aria-hidden="true">·</span><span>5/15층</span><span class="sep" aria-hidden="true">·</span><span>남향</span></p></div><div class="price-wrap"><div class="price">5억 2,000만 원</div><div class="price-won">520,000,000원</div></div></div><div class="metrics"><div class="metric metric-week is-na"><div class="m-k">지난주 대비 (7일)</div><div class="m-v">확인 불가 (7일 미만 이력)</div><div class="m-s">비교할 7일 전 스냅샷 없음</div></div><div class="metric metric-molit is-better"><div class="m-k">최근 실거래 대비</div><div class="m-v">실거래보다 2,500만 원 저렴 (4.59% 할인)</div><div class="m-s">최근 실거래 5억 4,500만 원</div></div></div><p class="feature" title="공실 바로입주"><span class="fk">특징</span>공실 바로입주</p><details class="more"><summary>상세 근거<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="more-list"><li>면적: 전용 79.50㎡ · 공급 99.20㎡</li><li>이전 최근가 대비: 하락 1,000만 원 (-1.89%)</li><li>실거래 상세: 거래일 2026-11-18 · 79.50㎡ · 7층 · 동일 면적 ±3㎡ 2건 · 평균 5억 4,150만 원</li></ul></details><div class="card-foot"><span class="foot-meta"><span>중개사 2곳</span><span class="sep" aria-hidden="true">·</span><span>확인일 2026-12-30</span><span class="sep" aria-hidden="true">·</span><span>석수동</span></span><a class="go" href="https://fin.land.naver.com/articles/2621000011" target="_blank" rel="noopener noreferrer" aria-label="네이버 부동산에서 매물 2621000011 보기 (새 창)">매물 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a></div></article><article class="card" data-tags="all immediate" data-article="2621000022" data-idx="7" data-search="벽산1단지 벽산아파트(시흥동 1~5단지) 시흥동 매매 59㎡ 4층 4/20층 남향 즉시입주 즉시입주 2621000022" data-pyeong="20" data-acute="" data-drop="" data-price="57800" data-confirm="2026-12-28"><div class="flags"><span class="flag flag-immediate">즉시입주</span></div><div class="card-top"><div class="lead"><h3 class="cname">벽산1단지</h3><p class="spec"><span>전용 59.95㎡</span><span class="sep" aria-hidden="true">·</span><span>4/20층</span><span class="sep" aria-hidden="true">·</span><span>남향</span></p></div><div class="price-wrap"><div class="price">5억 7,800만 원</div><div class="price-won">578,000,000원</div></div></div><div class="metrics"><div class="metric metric-week is-flat"><div class="m-k">지난주 대비 (7일)</div><div class="m-v">변동 없음 (0만 원, 0.00%)</div><div class="m-s">기준 2026-12-24 스냅샷</div></div><div class="metric metric-molit is-worse"><div class="m-k">최근 실거래 대비</div><div class="m-v">실거래보다 800만 원 비쌈 (+1.40%)</div><div class="m-s">최근 실거래 5억 7,000만 원</div></div></div><p class="feature" title="즉시입주"><span class="fk">특징</span>즉시입주</p><details class="more"><summary>상세 근거<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="more-list"><li>면적: 전용 59.95㎡ · 공급 77.40㎡</li><li>7일 기준 스냅샷 2026-12-24 17:26 (7.0일 전) · 이전 최근가 대비: 변동 없음 (0만 원, 0.00%)</li><li>실거래 상세: 거래일 2026-11-19 · 59.95㎡ · 8층 · 동일 면적 ±3㎡ 2건 · 평균 5억 6,600만 원</li></ul></details><div class="card-foot"><span class="foot-meta"><span>중개사 1곳</span><span class="sep" aria-hidden="true">·</span><span>확인일 2026-12-28</span><span class="sep" aria-hidden="true">·</span><span>시흥동</span></span><a class="go" href="https://fin.land.naver.com/articles/2621000022" target="_blank" rel="noopener noreferrer" aria-label="네이버 부동산에서 매물 2621000022 보기 (새 창)">매물 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a></div></article><article class="card" data-tags="all immediate" data-article="2621000003" data-idx="8" data-search="관악역 이안아파트 관악역 이안아파트 석수동 매매 84㎡ 3층 3/25층 남서향 즉시입주 공실 즉시입주 2621000003" data-pyeong="30" data-acute="" data-drop="" data-price="62000" data-confirm="2026-12-27"><div class="flags"><span class="flag flag-immediate">즉시입주</span></div><div class="card-top"><div class="lead"><h3 class="cname">관악역 이안아파트</h3><p class="spec"><span>전용 84.94㎡</span><span class="sep" aria-hidden="true">·</span><span>3/25층</span><span class="sep" aria-hidden="true">·</span><span>남서향</span></p></div><div class="price-wrap"><div class="price">6억 2,000만 원</div><div class="price-won">620,000,000원</div></div></div><div class="metrics"><div class="metric metric-week is-flat"><div class="m-k">지난주 대비 (7일)</div><div class="m-v">변동 없음 (0만 원, 0.00%)</div><div class="m-s">기준 2026-12-24 스냅샷</div></div><div class="metric metric-molit is-worse"><div class="m-k">최근 실거래 대비</div><div class="m-v">실거래보다 2,200만 원 비쌈 (+3.68%)</div><div class="m-s">최근 실거래 5억 9,800만 원</div></div></div><p class="feature" title="즉시입주 공실"><span class="fk">특징</span>즉시입주 공실</p><details class="more"><summary>상세 근거<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="more-list"><li>면적: 전용 84.94㎡ · 공급 109.52㎡</li><li>7일 기준 스냅샷 2026-12-24 17:26 (7.0일 전) · 이전 최근가 대비: 변동 없음 (0만 원, 0.00%)</li><li>실거래 상세: 거래일 2026-11-21 · 84.99㎡ · 12층 · 동일 면적 ±3㎡ 3건 · 평균 5억 9,400만 원</li></ul></details><div class="card-foot"><span class="foot-meta"><span>중개사 1곳</span><span class="sep" aria-hidden="true">·</span><span>확인일 2026-12-27</span><span class="sep" aria-hidden="true">·</span><span>석수동</span></span><a class="go" href="https://fin.land.naver.com/articles/2621000003" target="_blank" rel="noopener noreferrer" aria-label="네이버 부동산에서 매물 2621000003 보기 (새 창)">매물 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a></div></article><article class="card is-acute" data-tags="all acute" data-article="2621000032" data-idx="9" data-search="벽산2단지 벽산아파트(시흥동 1~5단지) 시흥동 매매 84㎡ 2층 2/22층 북향 확인 필요 급매 신규 2621000032" data-pyeong="30" data-acute="6.96" data-drop="" data-price="53500" data-confirm="2026-12-31"><div class="flags"><span class="flag flag-unknown">입주 확인 필요</span><span class="flag flag-acute">급매</span><span class="flag flag-new">신규</span></div><div class="card-top"><div class="lead"><h3 class="cname">벽산2단지</h3><p class="spec"><span>전용 84.99㎡</span><span class="sep" aria-hidden="true">·</span><span>2/22층</span><span class="sep" aria-hidden="true">·</span><span>북향</span></p></div><div class="price-wrap"><div class="price">5억 3,500만 원</div><div class="price-won">535,000,000원</div></div></div><div class="metrics"><div class="metric metric-week is-na"><div class="m-k">지난주 대비 (7일)</div><div class="m-v">확인 불가 (신규)</div><div class="m-s">비교할 7일 전 스냅샷 없음</div></div><div class="metric metric-molit is-acute"><div class="m-k">최근 실거래 대비</div><div class="m-v">실거래보다 4,000만 원 저렴 (6.96% 할인)</div><div class="m-s">최근 실거래 5억 7,500만 원</div></div></div><p class="feature is-empty"><span class="fk">특징</span>등록된 설명 없음</p><details class="more"><summary>상세 근거<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="more-list"><li>면적: 전용 84.99㎡ · 공급 109.80㎡</li><li>이전 최근가 대비: 확인 불가 (신규)</li><li>실거래 상세: 거래일 2026-11-20 · 84.99㎡ · 11층 · 동일 면적 ±3㎡ 2건 · 평균 5억 7,150만 원</li></ul></details><div class="card-foot"><span class="foot-meta"><span>중개사 2곳</span><span class="sep" aria-hidden="true">·</span><span>확인일 2026-12-31</span><span class="sep" aria-hidden="true">·</span><span>시흥동</span></span><a class="go" href="https://fin.land.naver.com/articles/2621000032" target="_blank" rel="noopener noreferrer" aria-label="네이버 부동산에서 매물 2621000032 보기 (새 창)">매물 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a></div></article><article class="card" data-tags="all" data-article="2621000012" data-idx="10" data-search="현대아파트 현대아파트(석수동) 석수동 매매 59㎡ 9층 9/15층 동향 확인 필요 2621000012" data-pyeong="20" data-acute="" data-drop="" data-price="50000" data-confirm="2026-12-29"><div class="flags"><span class="flag flag-unknown">입주 확인 필요</span></div><div class="card-top"><div class="lead"><h3 class="cname">현대아파트</h3><p class="spec"><span>전용 59.95㎡</span><span class="sep" aria-hidden="true">·</span><span>9/15층</span><span class="sep" aria-hidden="true">·</span><span>동향</span></p></div><div class="price-wrap"><div class="price">5억 원</div><div class="price-won">500,000,000원</div></div></div><div class="metrics"><div class="metric metric-week is-flat"><div class="m-k">지난주 대비 (7일)</div><div class="m-v">변동 없음 (0만 원, 0.00%)</div><div class="m-s">기준 2026-12-24 스냅샷</div></div><div class="metric metric-molit is-flat"><div class="m-k">최근 실거래 대비</div><div class="m-v">실거래가와 동일</div><div class="m-s">최근 실거래 5억 원</div></div></div><p class="feature is-empty"><span class="fk">특징</span>등록된 설명 없음</p><details class="more"><summary>상세 근거<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="more-list"><li>면적: 전용 59.95㎡ · 공급 74.80㎡</li><li>7일 기준 스냅샷 2026-12-24 17:26 (7.0일 전) · 이전 최근가 대비: 변동 없음 (0만 원, 0.00%)</li><li>실거래 상세: 거래일 2026-11-05 · 59.95㎡ · 3층 · 동일 면적 ±3㎡ 1건 · 평균 5억 원</li></ul></details><div class="card-foot"><span class="foot-meta"><span>중개사 1곳</span><span class="sep" aria-hidden="true">·</span><span>확인일 2026-12-29</span><span class="sep" aria-hidden="true">·</span><span>석수동</span></span><a class="go" href="https://fin.land.naver.com/articles/2621000012" target="_blank" rel="noopener noreferrer" aria-label="네이버 부동산에서 매물 2621000012 보기 (새 창)">매물 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a></div></article></div>
+<div class="empty" id="filter-empty" hidden><p><b>선택한 필터·검색어에 맞는 매물이 없습니다.</b><br>검색어를 지우거나 다른 필터를 선택해 보세요.</p><button type="button" class="reset" id="filter-reset">필터 초기화</button></div>
+<footer>
+  <div>출처: 네이버 부동산(fin.land.naver.com) 매매 매물 · 국토교통부 아파트 매매 실거래가 상세 자료(data.go.kr/15126468).</div>
+  <div>표시 가격(호가)과 실거래가는 다를 수 있으며, 입주 시점 분류는 등록된 특징 설명 문구를 기준으로 한 자동 분류입니다. 계약 전 반드시 중개사·등기·세금을 확인하세요.</div>
+  <div>지난주 대비 변동은 이 프로그램이 저장한 7일 전 스냅샷(허용 5~9일)과 비교한 값이며, 이력이 없으면 '확인 불가'로 표시됩니다.</div>
+</footer>
+</div>
+<script>
+(function(){
+  var grid = document.getElementById('cards');
+  var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll('.card')) : [];
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var q = document.getElementById('q');
+  var sortSel = document.getElementById('sort');
+  var pyeongSel = document.getElementById('pyeong');
+  var empty = document.getElementById('filter-empty');
+  var note = document.getElementById('shown-count');
+  var reset = document.getElementById('filter-reset');
+  var state = { filter: 'all', query: '', pyeong: 'all', sort: 'default', timer: null };
+  var original = cards.slice();
+
+  function norm(s){ return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function idxOf(c){ return parseInt(c.getAttribute('data-idx') || '0', 10) || 0; }
+  function numOf(c, attr){ var v = parseFloat(c.getAttribute(attr)); return isNaN(v) ? null : v; }
+
+  function apply(){
+    var terms = norm(state.query).split(' ').filter(Boolean);
+    var shown = 0;
+    cards.forEach(function(c){
+      var tags = (c.getAttribute('data-tags') || '').split(' ');
+      var ok = state.filter === 'all' || tags.indexOf(state.filter) !== -1;
+      if (ok && state.pyeong !== 'all') {
+        ok = (c.getAttribute('data-pyeong') || 'unknown') === state.pyeong;
+      }
+      if (ok && terms.length) {
+        var hay = c.getAttribute('data-search') || '';
+        ok = terms.every(function(t){ return hay.indexOf(t) !== -1; });
+      }
+      if (ok) { c.removeAttribute('hidden'); shown++; } else { c.setAttribute('hidden', ''); }
+    });
+
+    if (grid) {
+      var ordered = original.slice();
+      if (state.sort !== 'default') {
+        ordered.sort(function(a, b){
+          var av, bv;
+          if (state.sort === 'acute') {
+            av = numOf(a, 'data-acute'); bv = numOf(b, 'data-acute');
+            if (av === null) av = -1; if (bv === null) bv = -1;
+            return (bv - av) || (idxOf(a) - idxOf(b));
+          }
+          if (state.sort === 'drop') {
+            av = numOf(a, 'data-drop'); bv = numOf(b, 'data-drop');
+            if (av === null) av = -1; if (bv === null) bv = -1;
+            return (bv - av) || (idxOf(a) - idxOf(b));
+          }
+          if (state.sort === 'price') {
+            av = numOf(a, 'data-price'); bv = numOf(b, 'data-price');
+            if (av === null) av = Infinity; if (bv === null) bv = Infinity;
+            if (av === bv) return idxOf(a) - idxOf(b);
+            return av < bv ? -1 : 1;
+          }
+          if (state.sort === 'recent') {
+            av = a.getAttribute('data-confirm') || '';
+            bv = b.getAttribute('data-confirm') || '';
+            if (av !== bv) { if (!av) return 1; if (!bv) return -1; return av < bv ? 1 : -1; }
+            return idxOf(a) - idxOf(b);
+          }
+          return idxOf(a) - idxOf(b);
+        });
+      }
+      ordered.forEach(function(c){ grid.appendChild(c); });
+    }
+
+    tabs.forEach(function(t){
+      var on = t.getAttribute('data-filter') === state.filter;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (empty) {
+      if (shown === 0 && cards.length) empty.removeAttribute('hidden');
+      else empty.setAttribute('hidden', '');
+    }
+    if (note) note.textContent = shown + '건 표시' + (shown !== cards.length ? ' · 전체 ' + cards.length + '건' : '');
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      state.filter = t.getAttribute('data-filter') || 'all';
+      apply();
+    });
+  });
+  if (sortSel) {
+    sortSel.addEventListener('change', function(){
+      state.sort = sortSel.value || 'default';
+      apply();
+    });
+  }
+  if (pyeongSel) {
+    pyeongSel.addEventListener('change', function(){
+      state.pyeong = pyeongSel.value || 'all';
+      apply();
+    });
+  }
+  if (q) {
+    q.addEventListener('input', function(){
+      if (state.timer) clearTimeout(state.timer);
+      state.timer = setTimeout(function(){ state.query = q.value || ''; apply(); }, 80);
+    });
+  }
+  if (reset) {
+    reset.addEventListener('click', function(){
+      state.filter = 'all'; state.query = ''; state.pyeong = 'all'; state.sort = 'default';
+      if (q) q.value = '';
+      if (pyeongSel) pyeongSel.value = 'all';
+      if (sortSel) sortSel.value = 'default';
+      apply();
+    });
+  }
+  apply();
+})();
+</script>
+</body>
+</html>
